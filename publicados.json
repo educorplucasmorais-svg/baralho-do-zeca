@@ -302,6 +302,7 @@
  "42-tres-de-espadas": {
   "media_id": "18288510883293933",
   "quando": "2026-12-01T16:06-03:00",
-  "story_id": "18028028483946981"
+  "story_id": "18028028483946981",
+  "reel_erro": "O container do Reel ficou com status ERROR"
  }
 }
