@@ -304,5 +304,10 @@
   "quando": "2026-12-01T16:06-03:00",
   "story_id": "18028028483946981",
   "reel_erro": "O container do Reel ficou com status ERROR"
+ },
+ "43-quatro-de-espadas": {
+  "media_id": "18112610483348851",
+  "quando": "2026-12-02T16:06-03:00",
+  "story_id": "18113836388192231"
  }
 }
