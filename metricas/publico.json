@@ -1,8 +1,8 @@
 {
- "coleta": "2026-11-30T21:10-03:00",
+ "coleta": "2026-12-01T21:11-03:00",
  "follower_demographics": {
   "age": {
-   "25-34": 75,
+   "25-34": 76,
    "35-44": 50,
    "18-24": 24,
    "45-54": 16,
@@ -11,12 +11,12 @@
    "13-17": 1
   },
   "gender": {
-   "F": 87,
+   "F": 88,
    "M": 64,
    "U": 23
   },
   "city": {
-   "Betim, Minas Gerais": 35,
+   "Betim, Minas Gerais": 36,
    "Contagem, Minas Gerais": 31,
    "Belo Horizonte, Minas Gerais": 30,
    "Igarapé, Minas Gerais": 6,
@@ -33,7 +33,7 @@
    "Florestal, Minas Gerais": 2
   },
   "country": {
-   "BR": 169,
+   "BR": 170,
    "US": 3,
    "DE": 1,
    "GB": 1
