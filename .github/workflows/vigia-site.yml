@@ -1,0 +1,39 @@
+# Vigia do site: a cada 6 horas confere se a pagina abre e se o agendamento responde.
+# A consulta tambem movimenta o banco do Supabase (o plano gratuito pausa por falta de uso).
+# Se algo falhar, a execucao fica vermelha e o GitHub avisa o dono por e-mail.
+# Nao publica nada e nao mexe nos posts.
+name: Vigia do site
+
+on:
+  schedule:
+    - cron: "17 3,9,15,21 * * *"    # 0h17, 6h17, 12h17 e 18h17 em Brasilia
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://baralho-do-zeca.vercel.app
+    steps:
+      - name: Conferir a pagina e o agendamento
+        run: |
+          pedir() {
+            curl -sS -m 30 "$SITE/api/rpc" -H "Content-Type: application/json" -H "X-Zeca: 1" -H "Origin: $SITE" -d "$1"
+          }
+          conferir() {
+            curl -fsS -m 30 -o /dev/null "$SITE/" || { echo "A pagina nao abriu."; return 1; }
+            pedir '{"fn":"servicosPublicos","args":{}}' | jq -e '.ok == true and (.dados | length > 0)' > /dev/null \
+              || { echo "A lista de atendimentos nao carregou (banco parado?)."; return 1; }
+            pedir '{"fn":"horariosLivres","args":{"servico_id":"dez"}}' | jq -e '.ok == true' > /dev/null \
+              || { echo "Os horarios livres nao carregaram."; return 1; }
+          }
+          # 4 tentativas, com 1 minuto entre elas, para uma falha passageira nao virar alarme
+          for i in 1 2 3 4; do
+            if conferir; then echo "Site e agendamento no ar."; exit 0; fi
+            [ "$i" -lt 4 ] && sleep 60
+          done
+          echo "::error::O agendamento do site esta fora do ar. Veja se o projeto do Supabase foi pausado: https://supabase.com/dashboard"
+          exit 1
