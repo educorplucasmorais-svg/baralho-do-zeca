@@ -1,9 +1,9 @@
 {
- "coleta": "2026-12-14T21:09-03:00",
+ "coleta": "2026-12-15T21:09-03:00",
  "follower_demographics": {
   "age": {
    "25-34": 77,
-   "35-44": 49,
+   "35-44": 48,
    "18-24": 25,
    "45-54": 16,
    "55-64": 4,
@@ -12,12 +12,12 @@
   "gender": {
    "F": 89,
    "M": 63,
-   "U": 23
+   "U": 22
   },
   "city": {
    "Betim, Minas Gerais": 35,
    "Contagem, Minas Gerais": 34,
-   "Belo Horizonte, Minas Gerais": 28,
+   "Belo Horizonte, Minas Gerais": 29,
    "Igarapé, Minas Gerais": 6,
    "Juatuba, Minas Gerais": 6,
    "São Paulo, São Paulo (state)": 4,
@@ -26,13 +26,13 @@
    "Goiânia, Goiás": 4,
    "Ibirité, Minas Gerais": 4,
    "Rio de Janeiro, Rio de Janeiro (state)": 3,
-   "Sabará, Minas Gerais": 2,
    "Alfenas, Minas Gerais": 2,
    "Bomfim, Minas Gerais": 2,
-   "Santa Luzia, Minas Gerais": 2
+   "Santa Luzia, Minas Gerais": 2,
+   "Florestal, Minas Gerais": 2
   },
   "country": {
-   "BR": 170,
+   "BR": 169,
    "US": 3,
    "DE": 1,
    "GB": 1
