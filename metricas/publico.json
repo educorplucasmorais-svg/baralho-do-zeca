@@ -1,5 +1,5 @@
 {
- "coleta": "2026-12-16T21:06-03:00",
+ "coleta": "2026-12-17T21:07-03:00",
  "follower_demographics": {
   "age": {
    "25-34": 77,
@@ -15,21 +15,21 @@
    "U": 22
   },
   "city": {
+   "Contagem, Minas Gerais": 36,
    "Betim, Minas Gerais": 35,
-   "Contagem, Minas Gerais": 34,
-   "Belo Horizonte, Minas Gerais": 29,
+   "Belo Horizonte, Minas Gerais": 30,
    "Igarapé, Minas Gerais": 6,
    "Juatuba, Minas Gerais": 6,
    "São Paulo, São Paulo (state)": 4,
    "Divinópolis, Minas Gerais": 4,
    "Sorocaba, São Paulo (state)": 4,
    "Goiânia, Goiás": 4,
-   "Ibirité, Minas Gerais": 4,
    "Rio de Janeiro, Rio de Janeiro (state)": 3,
    "Alfenas, Minas Gerais": 2,
    "Bomfim, Minas Gerais": 2,
-   "Santa Luzia, Minas Gerais": 2,
-   "Florestal, Minas Gerais": 2
+   "Ibirité, Minas Gerais": 2,
+   "Florestal, Minas Gerais": 2,
+   "Rio Manso, Minas Gerais": 1
   },
   "country": {
    "BR": 169,
