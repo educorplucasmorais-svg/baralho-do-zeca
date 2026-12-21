@@ -8,10 +8,14 @@ on:
   schedule:
     - cron: "15 19 * * *"    # 19h15 UTC = 16h15 em Brasilia: carrossel + metricas das stories
     - cron: "0 15 * * *"     # 12h em Brasilia: metricas das stories da noite anterior
+    - cron: "40 22 * * *"    # 22h40 UTC = 19h40 em Brasilia: reel do dia (posts/carta-do-dia/reels/cronograma-reels.csv)
   workflow_dispatch:
     inputs:
       pasta:
         description: "Pasta dentro de posts/carta-do-dia (ex.: post-2026-12-21). Vazio: segue o cronograma de hoje"
+        required: false
+      reel:
+        description: "So para o reel: pasta dentro de posts/carta-do-dia/reels (ex.: reel-2026-12-23). Vazio: nao publica reel"
         required: false
 
 permissions:
@@ -28,14 +32,18 @@ jobs:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       URL_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main/posts/
       PASTA: ${{ inputs.pasta }}
+      REEL: ${{ inputs.reel }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Publicar o carrossel de hoje
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 19 * * *'
+        if: (github.event_name == 'workflow_dispatch' && inputs.reel == '') || github.event.schedule == '15 19 * * *'
         run: python carta_do_dia.py post $PASTA
+      - name: Publicar o reel de hoje
+        if: (github.event_name == 'workflow_dispatch' && inputs.reel != '') || github.event.schedule == '40 22 * * *'
+        run: python carta_do_dia.py reel $REEL
       - name: Anotar as metricas das stories
         if: always()
         continue-on-error: true
@@ -45,7 +53,7 @@ jobs:
         run: |
           git config user.name "postador-baralho"
           git config user.email "postador-baralho@users.noreply.github.com"
-          git add posts/carta-do-dia/publicados.json posts/carta-do-dia/metricas-stories.csv 2>/dev/null || true
+          for f in publicados.json metricas-stories.csv metricas-reels.csv; do [ -f posts/carta-do-dia/$f ] && git add posts/carta-do-dia/$f; done; true
           git commit -m "Carta do dia em $(date +%F)" || echo "nada novo"
           git pull --rebase
           git push
