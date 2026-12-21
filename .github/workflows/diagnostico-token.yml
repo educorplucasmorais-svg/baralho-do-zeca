@@ -1,0 +1,26 @@
+# Temporario: confere o tipo do token sem publicar nada. Pode apagar.
+name: Diagnostico do token
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          t = os.environ["IG_TOKEN"].strip()
+          print("prefixo:", t[:3], "| tamanho:", len(t), "| espacos/linhas:", t != os.environ["IG_TOKEN"])
+          for base, cam in [("https://graph.facebook.com/v25.0", "me?fields=id,name"),
+                            ("https://graph.facebook.com/v25.0", "17841474189411108?fields=id,username,followers_count"),
+                            ("https://graph.facebook.com/v25.0", "me/permissions"),
+                            ("https://graph.instagram.com/v25.0", "me?fields=user_id,username")]:
+              req = urllib.request.Request(f"{base}/{cam}", headers={"Authorization": f"Bearer {t}"})
+              try:
+                  print("OK ", base[8:23], cam, "->", urllib.request.urlopen(req, timeout=30).read().decode()[:400])
+              except urllib.error.HTTPError as e:
+                  print("ERRO", base[8:23], cam, "->", e.code, e.read().decode()[:200])
+          PY
