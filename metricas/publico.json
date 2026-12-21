@@ -1,47 +1,15 @@
 {
- "coleta": "2026-12-17T21:07-03:00",
+ "coleta": "2026-12-21T00:20-03:00",
  "follower_demographics": {
-  "age": {
-   "25-34": 77,
-   "35-44": 48,
-   "18-24": 25,
-   "45-54": 16,
-   "55-64": 4,
-   "65+": 4
-  },
-  "gender": {
-   "F": 89,
-   "M": 63,
-   "U": 22
-  },
-  "city": {
-   "Contagem, Minas Gerais": 36,
-   "Betim, Minas Gerais": 35,
-   "Belo Horizonte, Minas Gerais": 30,
-   "Igarapé, Minas Gerais": 6,
-   "Juatuba, Minas Gerais": 6,
-   "São Paulo, São Paulo (state)": 4,
-   "Divinópolis, Minas Gerais": 4,
-   "Sorocaba, São Paulo (state)": 4,
-   "Goiânia, Goiás": 4,
-   "Rio de Janeiro, Rio de Janeiro (state)": 3,
-   "Alfenas, Minas Gerais": 2,
-   "Bomfim, Minas Gerais": 2,
-   "Ibirité, Minas Gerais": 2,
-   "Florestal, Minas Gerais": 2,
-   "Rio Manso, Minas Gerais": 1
-  },
-  "country": {
-   "BR": 169,
-   "US": 3,
-   "DE": 1,
-   "GB": 1
-  }
+  "age": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "gender": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "city": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "country": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action"
  },
  "engaged_audience_demographics": {
-  "age": "indisponivel: Meta respondeu 400: You can learn about your audience once this metric has more than 100 people in each breakdown.",
-  "gender": "indisponivel: Meta respondeu 400: You can learn about your audience once this metric has more than 100 people in each breakdown.",
-  "city": "indisponivel: Meta respondeu 400: You can learn about your audience once this metric has more than 100 people in each breakdown.",
-  "country": "indisponivel: Meta respondeu 400: You can learn about your audience once this metric has more than 100 people in each breakdown."
+  "age": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "gender": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "city": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action",
+  "country": "indisponivel: Meta respondeu 400: (#10) Application does not have permission for this action"
  }
 }
