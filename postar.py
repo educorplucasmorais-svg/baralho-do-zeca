@@ -55,6 +55,8 @@ SEPARADOR_ALT = "\n---\nTEXTO ALTERNATIVO:"
 
 
 # ---------------- configuracao ----------------
+IG_ID_BARALHO = "17841474189411108"   # numero da conta @baralhodozeca na Meta (nao e segredo)
+
 def ler_config():
     cfg = {"API": "https://graph.instagram.com/v25.0"}
     if os.path.exists(CONFIG):
@@ -67,6 +69,15 @@ def ler_config():
     for k, env in [("TOKEN", "IG_TOKEN"), ("URL_BASE", "URL_BASE"), ("API", "IG_API"), ("RUPLOAD", "IG_RUPLOAD")]:
         if os.environ.get(env):
             cfg[k] = os.environ[env]
+    for k, env in [("IG_ID", "IG_ID")]:
+        if os.environ.get(env):
+            cfg[k] = os.environ[env]
+    # Token do modelo novo da Meta (comeca com EAA, app "Postador Baralho do Zeca", nao vence):
+    # so funciona pelo endereco do Facebook e precisa do numero da conta no lugar de "me".
+    if cfg.get("TOKEN", "").startswith("EAA"):
+        if "graph.instagram.com" in cfg["API"]:
+            cfg["API"] = "https://graph.facebook.com/v25.0"
+        cfg.setdefault("IG_ID", IG_ID_BARALHO)
     falta = [k for k in ("TOKEN", "URL_BASE") if not cfg.get(k) or "COLE_AQUI" in cfg.get(k, "")]
     if falta:
         sair(f"Falta preencher no config.txt: {', '.join(falta)}")
@@ -172,6 +183,9 @@ def achar_pasta(alvo):
 
 # ---------------- publicacao ----------------
 def minha_conta(cfg):
+    if cfg.get("IG_ID"):
+        eu = chamar(cfg, "GET", cfg["IG_ID"], consulta={"fields": "id,username"})
+        return eu["id"], eu.get("username", "?")
     eu = chamar(cfg, "GET", "me", consulta={"fields": "user_id,username"})
     return eu.get("user_id") or eu.get("id"), eu.get("username", "?")
 
@@ -340,7 +354,7 @@ def ultimo_carrossel():
 
 # ---------------- metricas ----------------
 def cmd_metricas(cfg):
-    eu = chamar(cfg, "GET", "me", consulta={"fields": "username,followers_count,follows_count,media_count"})
+    eu = chamar(cfg, "GET", cfg.get("IG_ID") or "me", consulta={"fields": "username,followers_count,follows_count,media_count"})
     seg = int(eu.get("followers_count", 0))
     agora = datetime.now(TZ_BR)
     linhas = open(METRICAS, encoding="utf-8").read().splitlines() if os.path.exists(METRICAS) else []
@@ -583,6 +597,9 @@ def cmd_status():
     print(f"Proximo: {prox or 'nenhum - a serie terminou'}")
 
 def cmd_renovar(cfg):
+    if cfg["TOKEN"].startswith("EAA"):
+        print("Este token (modelo novo da Meta) nao vence: nao precisa renovar.")
+        return
     url = "https://graph.instagram.com/refresh_access_token?" + urllib.parse.urlencode(
         {"grant_type": "ig_refresh_token", "access_token": cfg["TOKEN"]})
     if cfg.get("API_REFRESH"):
