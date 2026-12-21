@@ -1,0 +1,26 @@
+# Temporario: prepara um reel na Meta SEM publicar, para testar o envio de video com o token novo. Pode apagar.
+name: Teste do envio de reel
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      URL_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main/posts/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python - <<'PY'
+          import postar as p
+          cfg = p.ler_config(); ig = p.minha_conta(cfg)[0]
+          cid = p.chamar(cfg, "POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": "teste", "share_to_feed": False})["id"]
+          p.enviar_video(cfg, cid, "posts/carta-do-dia/reels/reel-2026-12-25/reel.mp4")
+          print("video enviado")
+          p.esperar_pronto(cfg, cid, "do reel", limite_s=900, intervalo=20)
+          print("REEL PRONTO (nao publicado)")
+          PY
