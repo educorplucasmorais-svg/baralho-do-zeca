@@ -1,0 +1,51 @@
+# Carta do dia: carrossel de 3 em 3 dias (posts/carta-do-dia/cronograma-posts.csv) as 16h15 de Brasilia,
+# e duas vezes por dia anota as metricas das stories no ar (elas somem em 24h).
+# As stories diarias saem pelo "Story extra" (posts/cronograma-stories.csv).
+# Nao mexe na fila de cartas nem no publicados.json.
+name: Carta do dia
+
+on:
+  schedule:
+    - cron: "15 19 * * *"    # 19h15 UTC = 16h15 em Brasilia: carrossel + metricas das stories
+    - cron: "0 15 * * *"     # 12h em Brasilia: metricas das stories da noite anterior
+  workflow_dispatch:
+    inputs:
+      pasta:
+        description: "Pasta dentro de posts/carta-do-dia (ex.: post-2026-12-21). Vazio: segue o cronograma de hoje"
+        required: false
+
+permissions:
+  contents: write            # grava o registro e as metricas de volta no repositorio
+
+concurrency:
+  group: postar              # nunca roda junto com os outros robos que publicam
+  cancel-in-progress: false
+
+jobs:
+  carta:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      URL_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main/posts/
+      PASTA: ${{ inputs.pasta }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar o carrossel de hoje
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 19 * * *'
+        run: python carta_do_dia.py post $PASTA
+      - name: Anotar as metricas das stories
+        if: always()
+        continue-on-error: true
+        run: python carta_do_dia.py stories
+      - name: Guardar o registro e as metricas
+        if: always()
+        run: |
+          git config user.name "postador-baralho"
+          git config user.email "postador-baralho@users.noreply.github.com"
+          git add posts/carta-do-dia/publicados.json posts/carta-do-dia/metricas-stories.csv 2>/dev/null || true
+          git commit -m "Carta do dia em $(date +%F)" || echo "nada novo"
+          git pull --rebase
+          git push
