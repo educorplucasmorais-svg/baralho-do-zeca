@@ -1,30 +1,30 @@
 {
- "coleta": "2026-12-21T21:07-03:00",
+ "coleta": "2026-12-22T21:07-03:00",
  "follower_demographics": {
   "age": {
-   "25-34": 76,
+   "25-34": 75,
    "35-44": 48,
-   "18-24": 26,
+   "18-24": 25,
    "45-54": 16,
    "55-64": 4,
    "65+": 4
   },
   "gender": {
-   "F": 89,
-   "M": 63,
+   "F": 88,
+   "M": 62,
    "U": 22
   },
   "city": {
-   "Contagem, Minas Gerais": 37,
+   "Contagem, Minas Gerais": 36,
    "Betim, Minas Gerais": 35,
    "Belo Horizonte, Minas Gerais": 29,
    "Juatuba, Minas Gerais": 6,
    "Igarapé, Minas Gerais": 5,
    "São Paulo, São Paulo (state)": 4,
    "Divinópolis, Minas Gerais": 4,
-   "Sorocaba, São Paulo (state)": 4,
    "Goiânia, Goiás": 4,
    "Rio de Janeiro, Rio de Janeiro (state)": 3,
+   "Sorocaba, São Paulo (state)": 3,
    "Alfenas, Minas Gerais": 2,
    "Bomfim, Minas Gerais": 2,
    "Santa Luzia, Minas Gerais": 2,
@@ -32,7 +32,7 @@
    "London, England": 1
   },
   "country": {
-   "BR": 169,
+   "BR": 167,
    "US": 3,
    "DE": 1,
    "GB": 1
